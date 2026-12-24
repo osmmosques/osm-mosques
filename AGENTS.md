@@ -22,6 +22,13 @@ only.
 
 `./mvnw verify`; see `specs/SPEC-architecture.md`.
 
+## Checkpoints
+
+Commit after each unit of work, once it builds and its tests pass, and tell the
+owner that a checkpoint is reached, naming the commits. Do not endanger
+earlier work: no rewriting of history, and no discarding of changes or data
+without approval. Push when the owner asks.
+
 ## Commits
 
 Split specification, code and documentation changes into separate commits, in
