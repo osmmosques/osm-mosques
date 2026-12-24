@@ -1,0 +1,45 @@
+# Architecture
+
+```mermaid
+flowchart LR
+  OVP[(Overpass API)] --> IMP[importer]
+  IMP --> DB[(PostGIS)]
+  DB --> BE[backend]
+  BE -- /api --> FE[frontend in the browser]
+  MAP[(basemap tiles)] --> FE
+```
+
+The importer writes, the backend reads. They share the database and nothing
+else: no calls between them, and either can be stopped without the other.
+
+## Modules
+
+One Maven build, Java 25 and Spring Boot.
+
+| Module | Content | Spec |
+|---|---|---|
+| `osm-mosques-database` | schema migrations, shared types | `SPEC-database.md` |
+| `osm-mosques-importer` | job that loads OSM data | `SPEC-importer.md` |
+| `osm-mosques-backend` | HTTP API | `SPEC-backend.md` |
+| `osm-mosques-frontend` | Next.js web application | `SPEC-frontend.md` |
+
+## Spring Modulith
+
+Spring Modulith structures the source code of the Java applications; it is a
+testbed for this style. It is not used for passing events.
+
+- A module is a direct sub-package of the application's root package. Its
+  types in that package are its interface; anything in sub-packages is
+  internal.
+- `package-info.java` names the modules it may use. `ModularityTests` fails the
+  build on any other access or on a cycle, and writes module diagrams.
+- New code goes into a feature module, not into layers such as `controller` or
+  `repository`.
+- Modules call each other directly.
+
+## Build
+
+    mvn verify
+
+It needs a JDK and Docker: the tests start a PostGIS container and the
+frontend is built in a Node container. No Node on the host.
