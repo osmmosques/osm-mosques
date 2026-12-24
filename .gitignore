@@ -1,5 +1,5 @@
 # Local notes and machine-specific configuration, never committed
-local/
+/local
 
 # Secrets, never committed
 secrets*.sh
