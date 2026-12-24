@@ -6,7 +6,7 @@ osm-mosques shows the mosques of the world, as recorded in OpenStreetMap
 ## Principles
 
 - OSM is the source of truth. The application keeps its own database, derived
-  from OSM data extracts, so that serving the map needs no OSM API requests.
+  from OSM data, so that serving the map needs no OSM API requests.
 - Worldwide scope.
 - Viewing the map needs no account.
 - Visitor privacy comes first: as little data and as few third-party requests
@@ -14,10 +14,11 @@ osm-mosques shows the mosques of the world, as recorded in OpenStreetMap
 
 ## Building blocks
 
-- Importer: filters OSM extracts and loads the database.
+- Importer: fetches OSM data through the Overpass API and loads the database.
 - Database: PostgreSQL with PostGIS.
 - Backend: Java and Spring Boot.
-- Web frontend: Next.js with an interactive map.
+- Web frontend: Next.js with an interactive map. It is built in containers;
+  no host needs Node.
 - Deployment: containers with Compose.
 
 ## Stages
