@@ -39,7 +39,7 @@ testbed for this style. It is not used for passing events.
 
 ## Build
 
-    mvn verify
+    ./mvnw verify
 
 It needs a JDK and Docker: the tests start a PostGIS container and the
 frontend is built in a Node container. No Node on the host.
