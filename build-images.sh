@@ -16,7 +16,7 @@ do
     done
 
     # One build for all tags, so that they name the same image.
-    docker build ${BASE_IMAGE:+--build-arg "BASE_IMAGE=${BASE_IMAGE}"} \
+    docker build --provenance=false ${BASE_IMAGE:+--build-arg "BASE_IMAGE=${BASE_IMAGE}"} \
         $(printf -- '-t %s ' ${tags}) "osm-mosques-${module}"
 
     if [ "${1:-}" = "--push" ]
