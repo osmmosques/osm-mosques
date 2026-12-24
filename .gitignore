@@ -1,0 +1,13 @@
+# Local notes and machine-specific configuration, never committed
+local/
+
+# Secrets, never committed
+secrets*.sh
+.env
+.env.*
+*.pem
+*.key
+*-key.json
+
+# Local Claude Code state
+.claude/settings.local.json
