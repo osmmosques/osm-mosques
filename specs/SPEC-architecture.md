@@ -47,6 +47,10 @@ frontend is built in a Node container. No Node on the host.
 ## Container images
 
 `./build-images.sh` builds `osm-mosques/backend` and `osm-mosques/importer`
-from the jars, and with `--push` publishes them to the registry named by
-`IMAGE_PREFIX`. The backend migrates the database when it starts, so it runs
-before the first import.
+from the jars and `osm-mosques/frontend` from the standalone Next.js server,
+and with `--push` publishes them to the registry named by `IMAGE_PREFIX`. The
+backend migrates the database when it starts, so it runs before the first
+import.
+
+The frontend and the backend are served from one address: a reverse proxy
+passes `/api` to the backend and everything else to the frontend.
