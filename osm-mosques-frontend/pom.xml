@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.osmmosques</groupId>
+        <artifactId>osm-mosques</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>osm-mosques-frontend</artifactId>
+    <packaging>pom</packaging>
+    <properties>
+        <node.image>node:26-alpine</node.image>
+    </properties>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <executable>${project.basedir}/docker-node.sh</executable>
+                    <environmentVariables>
+                        <NODE_IMAGE>${node.image}</NODE_IMAGE>
+                    </environmentVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>npm-ci</id>
+                        <phase>generate-resources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration><commandlineArgs>npm ci</commandlineArgs></configuration>
+                    </execution>
+                    <execution>
+                        <id>next-build</id>
+                        <phase>compile</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration><commandlineArgs>npm run build</commandlineArgs></configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

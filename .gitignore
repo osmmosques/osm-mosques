@@ -11,3 +11,10 @@ secrets*.sh
 
 # Local Claude Code state
 .claude/settings.local.json
+
+# Build output
+target/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo

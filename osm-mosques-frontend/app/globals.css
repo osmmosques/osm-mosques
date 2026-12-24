@@ -1,0 +1,8 @@
+/* Use logical properties (inline-start, not left) so right-to-left languages work. */
+html,
+body,
+main,
+.map {
+  block-size: 100%;
+  margin: 0;
+}
