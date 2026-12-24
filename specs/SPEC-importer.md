@@ -42,6 +42,6 @@ project.
 
 ## State
 
-Implemented and tried on one city region. Not yet run for the world. A query
-that Overpass rejects or cuts off is not retried, and nothing prevents two
-imports from running at once.
+Implemented and tried on one city region and on the whole world. A busy
+server is asked again with growing pauses; a query that is cut off is not
+repeated. Nothing prevents two imports from running at once.
