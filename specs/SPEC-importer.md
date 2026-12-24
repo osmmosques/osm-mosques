@@ -25,6 +25,14 @@ fewer places than the last successful one of the same area), deletes nothing and
 `FAILED` or `REJECTED`. What it already wrote stays; the next successful run
 puts it right.
 
+## Kept downloads
+
+With `IMPORT_DOWNLOAD_DIR` set, each complete answer is kept there, one file
+per area, compressed. It is written from the elements as read, so it has no
+editor names. A file replaces the older one only once the answer is complete.
+While it is younger than `IMPORT_REUSE_MAX_AGE` (default 0: never), an import
+loads it instead of asking Overpass, and records the data time of the file.
+
 ## Modules
 
 `overpass`, `classify` (uses `overpass`) and `load` (uses both), under
@@ -36,12 +44,14 @@ It shares the build, the types and the database code with the backend.
 
 ## Settings
 
-`DB_URL`, `DB_USER`, `DB_PASSWORD`, `OVERPASS_URL`, and `IMPORT_AREA`
-(`south,west,north,east`; empty for the world). The User-Agent names the
+`DB_URL`, `DB_USER`, `DB_PASSWORD`, `OVERPASS_URL`, `IMPORT_AREA`
+(`south,west,north,east`; empty for the world), `IMPORT_DOWNLOAD_DIR` and
+`IMPORT_REUSE_MAX_AGE`. The User-Agent names the
 project.
 
 ## State
 
 Implemented and tried on one city region and on the whole world. A busy
 server is asked again with growing pauses; a query that is cut off is not
-repeated. Nothing prevents two imports from running at once.
+repeated. The query for the world may run for 15 minutes: on a busy server
+five were not enough. Nothing prevents two imports from running at once.
