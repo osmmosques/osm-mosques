@@ -9,13 +9,21 @@ cd "$(dirname "$0")"
 
 for module in backend importer
 do
+    tags=""
     for tag in ${IMAGE_TAG:-dev}
     do
-        image="${IMAGE_PREFIX:-osm-mosques}/${module}:${tag}"
-        docker build ${BASE_IMAGE:+--build-arg "BASE_IMAGE=${BASE_IMAGE}"} -t "${image}" "osm-mosques-${module}"
-        if [ "${1:-}" = "--push" ]
-        then
-            docker push "${image}"
-        fi
+        tags="${tags} ${IMAGE_PREFIX:-osm-mosques}/${module}:${tag}"
     done
+
+    # One build for all tags, so that they name the same image.
+    docker build ${BASE_IMAGE:+--build-arg "BASE_IMAGE=${BASE_IMAGE}"} \
+        $(printf -- '-t %s ' ${tags}) "osm-mosques-${module}"
+
+    if [ "${1:-}" = "--push" ]
+    then
+        for image in ${tags}
+        do
+            docker push "${image}"
+        done
+    fi
 done
