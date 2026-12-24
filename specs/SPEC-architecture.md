@@ -43,3 +43,9 @@ testbed for this style. It is not used for passing events.
 
 It needs a JDK and Docker: the tests start a PostGIS container and the
 frontend is built in a Node container. No Node on the host.
+
+## Container images
+
+`./build-images.sh` builds `osm-mosques/backend` and `osm-mosques/importer`
+from the jars. The backend migrates the database when it starts, so it runs
+before the first import.
