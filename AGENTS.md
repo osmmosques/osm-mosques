@@ -14,8 +14,13 @@ only.
 - Both directories are committed. Move tracked files with `git mv` and update
   references to the old path.
 - The repository is public. Tracked specs and tasks stay in broad strokes;
-  details, deployment specifics and anything privacy-relevant go into the
-  Git-ignored `local/` and are not committed.
+  new detail starts in the Git-ignored `local/` and moves into the tracked
+  directories only with the owner's approval. Deployment specifics and
+  anything private stay in `local/`.
+
+## Build
+
+`mvn verify`; see `specs/SPEC-architecture.md`.
 
 ## Commits
 
