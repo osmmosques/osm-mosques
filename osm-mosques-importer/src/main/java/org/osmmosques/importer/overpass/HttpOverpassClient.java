@@ -19,7 +19,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 
 @Component
-class HttpOverpassClient implements OverpassClient {
+class HttpOverpassClient {
 
     private static final Logger LOG = LoggerFactory.getLogger(HttpOverpassClient.class);
 
@@ -38,7 +38,7 @@ class HttpOverpassClient implements OverpassClient {
         var requests = new JdkClientHttpRequestFactory(
                 HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).build());
         // Longer than the query's own time limit.
-        requests.setReadTimeout(Duration.ofMinutes(10));
+        requests.setReadTimeout(Duration.ofMinutes(20));
         this.http = RestClient.builder().requestFactory(requests).defaultHeader("User-Agent", userAgent).build();
         this.url = url;
         this.retries = retries;
@@ -47,12 +47,13 @@ class HttpOverpassClient implements OverpassClient {
 
     /*
      * The limits in the query are what the server has to set aside, and a busy server turns large
-     * requests away first. The whole world took under a minute and returned 150 MB (2026-12).
+     * requests away first. The whole world returned 150 MB, in under a minute on a quiet server and not
+     * within five on a busy one (2026-12).
      */
     static String query(BoundingBox area) {
         String bbox = area == null ? "" : "[bbox:" + area + "]";
         return """
-                [out:json][timeout:300][maxsize:536870912]%s;
+                [out:json][timeout:900][maxsize:536870912]%s;
                 (
                   nwr["amenity"="place_of_worship"]["religion"="muslim"];
                   nwr["building"="mosque"];
@@ -61,8 +62,8 @@ class HttpOverpassClient implements OverpassClient {
                 """.formatted(bbox);
     }
 
-    @Override
-    public Instant fetch(BoundingBox area, Consumer<OsmElement> consumer) {
+    /** See {@link OverpassClient#fetch}; callers go through {@link KeptDownloads}. */
+    Instant fetch(BoundingBox area, Consumer<OsmElement> consumer) {
         var form = new LinkedMultiValueMap<String, String>();
         form.add("data", query(area));
         Duration wait = firstWait;
