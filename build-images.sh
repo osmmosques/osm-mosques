@@ -1,13 +1,15 @@
 #!/bin/sh -e
-# Builds the container images of the backend and the importer, without running
-# the tests; "--push" also pushes them. IMAGE_PREFIX and IMAGE_TAG (several,
-# separated by spaces) name them, BASE_IMAGE replaces the Java runtime image,
-# for example to pull it through a registry mirror.
+# Builds the container images of the backend, the importer and the frontend,
+# without running the tests; "--push" also pushes them. IMAGE_PREFIX and
+# IMAGE_TAG (several, separated by spaces) name them. BASE_IMAGE replaces the
+# Java runtime image and NODE_IMAGE the Node image, for example to pull them
+# through a registry mirror.
 cd "$(dirname "$0")"
 
-./mvnw -B -q -DskipTests -pl osm-mosques-backend,osm-mosques-importer -am clean package
+./mvnw -B -q -DskipTests -pl osm-mosques-backend,osm-mosques-importer,osm-mosques-frontend -am \
+    ${NODE_IMAGE:+"-Dnode.image=${NODE_IMAGE}"} clean package
 
-for module in backend importer
+for module in backend importer frontend
 do
     tags=""
     for tag in ${IMAGE_TAG:-dev}
@@ -15,8 +17,11 @@ do
         tags="${tags} ${IMAGE_PREFIX:-osm-mosques}/${module}:${tag}"
     done
 
+    base="${BASE_IMAGE:-}"
+    [ "${module}" = frontend ] && base="${NODE_IMAGE:-}"
+
     # One build for all tags, so that they name the same image.
-    docker build --provenance=false ${BASE_IMAGE:+--build-arg "BASE_IMAGE=${BASE_IMAGE}"} \
+    docker build --provenance=false ${base:+--build-arg "BASE_IMAGE=${base}"} \
         $(printf -- '-t %s ' ${tags}) "osm-mosques-${module}"
 
     if [ "${1:-}" = "--push" ]
