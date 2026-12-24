@@ -6,3 +6,34 @@ main,
   block-size: 100%;
   margin: 0;
 }
+
+.status {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  max-inline-size: calc(100% - 70px);
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  background: #ffffffee;
+  box-shadow: 0 1px 4px #0003;
+  color: #1b1b1b;
+  font-family: system-ui, sans-serif;
+}
+
+.status h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.status p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.place-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: system-ui, sans-serif;
+}

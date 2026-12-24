@@ -17,4 +17,5 @@ target/
 node_modules/
 .next/
 next-env.d.ts
+osm-mosques-frontend/public/maplibre/
 *.tsbuildinfo

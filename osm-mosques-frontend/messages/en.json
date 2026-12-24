@@ -1,4 +1,10 @@
 {
   "title": "Mosques of the world",
-  "mapLabel": "Map of mosques"
+  "mapLabel": "Map of mosques",
+  "placeCount": "{count} places",
+  "dataDate": "data from {date}",
+  "dataUnavailable": "The data is not available at the moment.",
+  "dataAttribution": "Mosque data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+  "unnamed": "Unnamed place",
+  "viewOnOsm": "View on OpenStreetMap"
 }
