@@ -20,7 +20,7 @@ only.
 
 ## Build
 
-`mvn verify`; see `specs/SPEC-architecture.md`.
+`./mvnw verify`; see `specs/SPEC-architecture.md`.
 
 ## Commits
 
