@@ -1,7 +1,7 @@
 # AGENTS.md
 
-osm-mosques is being restarted from scratch. Purpose, architecture and tooling
-are not decided yet; record them in `specs/` as they are agreed.
+osm-mosques is being restarted from scratch: a public map of mosques from
+OpenStreetMap (`specs/SPEC-overview.md`).
 
 The previous implementation is on the branch `old`. Treat it as reference
 only.
@@ -13,6 +13,9 @@ only.
 - Tasks live in `tasks/`; completed ones move to `tasks/finished/`.
 - Both directories are committed. Move tracked files with `git mv` and update
   references to the old path.
+- The repository is public. Tracked specs and tasks stay in broad strokes;
+  details, deployment specifics and anything privacy-relevant go into the
+  Git-ignored `local/` and are not committed.
 
 ## Commits
 
