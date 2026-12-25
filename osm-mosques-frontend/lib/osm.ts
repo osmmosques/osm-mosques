@@ -12,6 +12,15 @@ export function idEditorUrl({ type, id }: PlaceId): string {
   return `https://www.openstreetmap.org/edit?editor=id&${type}=${id}`;
 }
 
+/**
+ * The place on Wheelmap, which edits the wheelchair tags; {@code null} for a relation, which its
+ * addresses are not known to reach. Ways have a negative id there.
+ */
+export function wheelmapUrl({ type, id }: PlaceId): string | null {
+  if (type === "relation") return null;
+  return `https://wheelmap.org/nodes/${type === "way" ? -id : id}`;
+}
+
 /** JOSM's remote control, on the visitor's own computer: loads the surroundings and selects the object. */
 export function josmUrl({ type, id, lat, lon }: PlaceDetails): string {
   const margin = 0.001;

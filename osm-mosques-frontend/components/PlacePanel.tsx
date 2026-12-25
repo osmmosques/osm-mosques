@@ -2,7 +2,7 @@
 
 import type { PlaceDetails } from "@/lib/api";
 import { locale, messages } from "@/lib/messages";
-import { historyUrl, idEditorUrl, josmUrl, osmUrl } from "@/lib/osm";
+import { historyUrl, idEditorUrl, josmUrl, osmUrl, wheelmapUrl } from "@/lib/osm";
 
 export type PanelState = { status: "loading" | "missing" | "failed" } | { status: "found"; place: PlaceDetails };
 
@@ -26,13 +26,14 @@ function Details({ place }: { place: PlaceDetails }) {
   const street = [address?.street, address?.housenumber].filter(Boolean).join(" ");
   const town = [address?.postcode, address?.city].filter(Boolean).join(" ");
   const addressLines = [street, town, address?.country].filter(Boolean);
-  const rows: [string, React.ReactNode][] = [];
+  /** Label, value and, for a label that is a link, where it leads. */
+  const rows: [string, React.ReactNode, (string | null)?][] = [];
   if (addressLines.length > 0) {
     rows.push([messages.address, addressLines.map((line, i) => <div key={i} dir="auto">{line}</div>)]);
   }
   if (place.denomination) rows.push([messages.denomination, words(place.denomination)]);
   if (place.openingHours) rows.push([messages.openingHours, place.openingHours]);
-  if (place.wheelchair) rows.push([messages.wheelchair, words(place.wheelchair)]);
+  if (place.wheelchair) rows.push([messages.wheelchair, words(place.wheelchair), wheelmapUrl(place)]);
   if (place.phone) rows.push([messages.phone, <bdi key="phone">{place.phone}</bdi>]);
   if (place.website) {
     rows.push([
@@ -60,9 +61,17 @@ function Details({ place }: { place: PlaceDetails }) {
       )}
       {rows.length > 0 && (
         <dl>
-          {rows.map(([label, value]) => (
+          {rows.map(([label, value, href]) => (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" title={messages.openWheelmap}>
+                    {label} <OutgoingIcon />
+                  </a>
+                ) : (
+                  label
+                )}
+              </dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -90,6 +99,15 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
+  );
+}
+
+/** Marks a link that leaves the site. */
+function OutgoingIcon() {
+  return (
+    <svg className="outgoing" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" />
+    </svg>
   );
 }
 

@@ -89,6 +89,20 @@ main,
   font-size: 0.75rem;
 }
 
+.place-panel .outgoing {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  vertical-align: -0.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* The arrow points away from the text in either writing direction. */
+[dir="rtl"] .place-panel .outgoing {
+  transform: scaleX(-1);
+}
+
 .place-panel dd {
   margin: 0;
 }
