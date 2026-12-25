@@ -17,7 +17,8 @@ Implemented, except refreshing one place.
   in the browser; no account.
 - The label of the wheelchair entry links to the place on Wheelmap, marked as
   leaving the site. Not for relations.
-- Values from OSM are text. A website is linked only if it is `http(s)`.
+- Values from OSM are text. A website is linked only if it is `http(s)`, marked as
+  leaving the site.
 
 ## Refreshing one place
 
