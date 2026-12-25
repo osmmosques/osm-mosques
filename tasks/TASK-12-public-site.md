@@ -11,7 +11,7 @@ Before the site is opened to the public.
       later. Set up: project, component, README mention. Open: free hosting
       approval before the trial ends (about 2027-01-08), translation licence,
       first pull request (#288) checked and merged
-- [ ] Language switcher: `TASK-16-language-switcher.md`
+- [x] Language switcher: `finished/TASK-16-language-switcher.md`
 - [ ] Turkish; Arabic with right-to-left layout
 - [ ] Links from the old addresses (`/statistics`, `#zoom=..&lat=..&lon=..`)
 - [ ] taginfo project file, listing the tags that are read
