@@ -14,7 +14,8 @@ Next.js, TypeScript, MapLibre GL.
   nobody else. No external fonts, scripts or analytics.
 - Basemap: OpenFreeMap. It is one constant, to be made configurable.
 - English first. Direction and language are set on the page, and styles use
-  logical properties, so that Arabic works later.
+  logical properties, so that Arabic works later. German is required before the
+  site goes live.
 
 ## The map
 
