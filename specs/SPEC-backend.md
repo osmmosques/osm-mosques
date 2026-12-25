@@ -8,7 +8,7 @@ Spring Boot, read only, no accounts, no sessions.
 |---|---|---|
 | `GET /api/meta` | number of shown places, time of the data | implemented |
 | `GET /api/tiles/{z}/{x}/{y}.mvt` | vector tile of shown places, clustered at low zoom | implemented |
-| `GET /api/places/{type}/{id}` | name, kind, tags for the details view, links to OSM | planned |
+| `GET /api/places/{type}/{id}` | what the details view shows of a shown place | implemented |
 
 Health is at `/actuator/health` on the management port 9091.
 
