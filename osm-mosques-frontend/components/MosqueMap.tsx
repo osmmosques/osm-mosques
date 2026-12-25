@@ -17,6 +17,9 @@ const PLACE_ZOOM = 16;
 // Copied there by scripts/copy-map-worker.mjs.
 maplibregl.setWorkerUrl(`/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
 
+/** How close "locate me" goes: the streets around, with the places nearby. */
+const LOCATE_ZOOM = 14;
+
 /** How long a narrow screen shows the whole attribution before it folds into its button. */
 const ATTRIBUTION_MS = 5000;
 
@@ -59,6 +62,13 @@ export default function MosqueMap() {
     // Without "compact", the whole line shows where the map is wide enough.
     created.addControl(new maplibregl.AttributionControl({}));
     created.addControl(new maplibregl.NavigationControl());
+    // "Locate me". The position is only used to move the map and draw the dot.
+    created.addControl(
+      new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        fitBoundsOptions: { maxZoom: LOCATE_ZOOM },
+      }),
+    );
     created.on("load", () =>
       addPlaces(created, (place) => {
         setSelected(place);
