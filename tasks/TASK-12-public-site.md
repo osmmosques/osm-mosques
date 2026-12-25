@@ -7,7 +7,10 @@ Before the site is opened to the public.
       describe the old one)
 - [x] German, required before going live: translation framework, translated
       page and details
-- [ ] Set up Hosted Weblate (`SPEC-translations.md`)
+- [ ] Set up Hosted Weblate (`SPEC-translations.md`); translating waits for
+      later. Set up: project, component, README mention. Open: free hosting
+      approval before the trial ends (about 2027-01-08), translation licence,
+      first pull request (#288) checked and merged
 - [ ] Language switcher: `TASK-16-language-switcher.md`
 - [ ] Turkish; Arabic with right-to-left layout
 - [ ] Links from the old addresses (`/statistics`, `#zoom=..&lat=..&lon=..`)
