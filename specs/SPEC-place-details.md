@@ -15,6 +15,8 @@ Implemented, except refreshing one place.
   position and nothing else, and invite to add data.
 - Links: view on OSM, history, edit in iD, JOSM remote control. All are built
   in the browser; no account.
+- The label of the wheelchair entry links to the place on Wheelmap, marked as
+  leaving the site. Not for relations.
 - Values from OSM are text. A website is linked only if it is `http(s)`.
 
 ## Refreshing one place
