@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Project skeleton and build
+- [x] Project skeleton and build
 - [x] Define which OSM objects count as a mosque
 - [ ] Import OSM data, with regular updates
 - [ ] Map and place details
