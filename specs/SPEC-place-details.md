@@ -1,0 +1,20 @@
+# Place details
+
+Draft.
+
+- `GET /api/places/{type}/{id}`: name and translated names, kind, address,
+  denomination, contact, opening hours, wheelchair, OSM version and time.
+  Built from `tags`; absent values are left out.
+- A panel beside the map (bottom sheet on small screens), with an address of
+  its own so that a place can be shared.
+- Little is tagged (see `old-features.md`): the panel must look right with a
+  position and nothing else, and invite to add data.
+- Links: view on OSM, history, edit in iD, JOSM remote control. All are built
+  in the browser; no account.
+- Values from OSM are text. A website is linked only if it is `http(s)`.
+
+## Refreshing one place
+
+After an edit a visitor wants to see it. Proposal: not in the first version.
+It makes the server call the OSM API for anybody who asks; if built, it needs
+a rate limit and follows the OSM API usage policy.
