@@ -6,3 +6,5 @@
 - [ ] Search for a mosque by name
 - [ ] Aerial imagery as a second background: find a source whose terms allow
       it
+- [ ] Street-level imagery on a place, for example Mapillary (#34, #50)
+- [ ] A marker given in the address (#115)
