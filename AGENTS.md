@@ -3,8 +3,7 @@
 osm-mosques is being restarted from scratch: a public map of mosques from
 OpenStreetMap (`specs/SPEC-overview.md`).
 
-The previous implementation is on the branch `old`. Treat it as reference
-only.
+The history of the project is in `HISTORY.md`.
 
 ## Specs and tasks
 
