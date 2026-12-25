@@ -25,6 +25,8 @@ Next.js, TypeScript, MapLibre GL.
 - Over the map: title, number of places, date of the data.
 - Attribution stays short. On a narrow screen it folds into a button after five
   seconds, on dragging the map and when details open.
+- A button moves the map to the user's position. The position is not sent to the
+  application; the map tiles requested show the area.
 - Position and zoom are in the address, so a view can be shared.
 - Names from OSM are inserted as text, never as HTML.
 - MapLibre's worker is a separate module. The build copies it into `public/`
