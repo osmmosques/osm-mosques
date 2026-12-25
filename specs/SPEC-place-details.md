@@ -1,13 +1,15 @@
 # Place details
 
-Draft.
+Implemented, except refreshing one place.
 
 - `GET /api/places/{type}/{id}`: name and translated names, kind, address,
   denomination, contact, opening hours, wheelchair, OSM version and time.
   Built from `tags`; absent values are left out. A place that the map does not
   show is not found.
 - A panel beside the map (bottom sheet on small screens), with an address of
-  its own so that a place can be shared.
+  its own so that a place can be shared (`?place=node/123`); position and zoom
+  stay in the fragment. The selected place is marked, and on a small screen
+  kept above the sheet.
 - Little is tagged (see `old-features.md`): the panel must look right with a
   position and nothing else, and invite to add data.
 - Links: view on OSM, history, edit in iD, JOSM remote control. All are built
