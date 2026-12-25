@@ -39,7 +39,7 @@ function Details({ place }: { place: PlaceDetails }) {
     rows.push([
       messages.website,
       <a key="website" href={place.website} target="_blank" rel="noopener noreferrer nofollow">
-        {place.website.replace(/^https?:\/\//i, "").replace(/\/$/, "")}
+        {place.website.replace(/^https?:\/\//i, "").replace(/\/$/, "")} <OutgoingIcon />
       </a>,
     ]);
   }
