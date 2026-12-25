@@ -7,15 +7,14 @@ Next.js, TypeScript, MapLibre GL.
 | `app/` | pages and layout; the map is the start page |
 | `components/` | the map, its place layers, the data status, the details panel |
 | `lib/api.ts` | the only place that knows the backend's URLs |
-| `messages/` | every visible text, one file per language |
+| `messages/` | every visible text, one file per language (`SPEC-translations.md`) |
 | `scripts/` | build steps |
 
 - The browser talks to its own origin (`/api`) and to the basemap provider,
   nobody else. No external fonts, scripts or analytics.
 - Basemap: OpenFreeMap. It is one constant, to be made configurable.
-- English first. Direction and language are set on the page, and styles use
-  logical properties, so that Arabic works later. German is required before the
-  site goes live.
+- Direction and language are set on the page, and styles use logical
+  properties, so that Arabic works later.
 
 ## The map
 
