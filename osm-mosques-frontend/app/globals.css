@@ -99,14 +99,24 @@ main,
   gap: 8px 14px;
 }
 
-/* On a narrow screen: a sheet at the bottom, above the attribution. MosqueMap
-   uses the same width to keep the selected place above the sheet. */
+/* On a narrow screen: a sheet below the map, which gets smaller. Laid over the
+   map, it would collide with the attribution, whose height varies. */
 @media (max-width: 600px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map {
+    flex: 1;
+    min-block-size: 0;
+  }
+
   .place-panel {
-    inset-block-start: auto;
-    inset-block-end: 60px;
-    inset-inline-end: 10px;
+    position: static;
+    flex: none;
     inline-size: auto;
-    max-block-size: 50%;
+    max-block-size: 55%;
+    border-radius: 0;
   }
 }

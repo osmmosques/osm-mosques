@@ -18,18 +18,13 @@ const PLACE_ZOOM = 16;
 maplibregl.setWorkerUrl(`/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
 
 /**
- * Moves the map so that the selected place can be seen: to a shared place, and
- * on a narrow screen to the part that the details sheet leaves free.
+ * Moves the map to a shared place. On a narrow screen also to a clicked one:
+ * the details sheet takes the lower part of the map, where the place may be.
  */
 function reveal(map: maplibregl.Map, center: [number, number], shared: boolean) {
   const narrow = window.matchMedia("(max-width: 600px)").matches;
   if (!shared && !narrow) return;
-  map.easeTo({
-    center,
-    zoom: shared ? PLACE_ZOOM : map.getZoom(),
-    offset: [0, narrow ? -map.getContainer().clientHeight / 4 : 0],
-    duration: shared ? 0 : 300,
-  });
+  map.easeTo({ center, zoom: shared ? PLACE_ZOOM : map.getZoom(), duration: shared ? 0 : 300 });
 }
 
 export default function MosqueMap() {
