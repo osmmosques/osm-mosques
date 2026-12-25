@@ -9,7 +9,8 @@ Implemented, except refreshing one place.
 - A panel beside the map (bottom sheet on small screens), with an address of
   its own so that a place can be shared (`?place=node/123`); position and zoom
   stay in the fragment. The selected place is marked, and on a small screen
-  kept above the sheet.
+  below the map, so that it covers neither
+  the place nor the attribution.
 - Little is tagged (see `old-features.md`): the panel must look right with a
   position and nothing else, and invite to add data.
 - Links: view on OSM, history, edit in iD, JOSM remote control. All are built
