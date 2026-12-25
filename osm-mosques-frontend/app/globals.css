@@ -21,6 +21,21 @@ main,
   font-family: system-ui, sans-serif;
 }
 
+.status .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status .language {
+  border: 1px solid #0003;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
 .status h1 {
   margin: 0;
   font-size: 1rem;

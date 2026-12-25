@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, Fragment, type ReactNode, useContext, useEffect, useState } from "react";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 
@@ -17,30 +17,53 @@ function withEnglish<T extends object>(source: T, translation: object): T {
 }
 
 // Every visible text comes from these files; a language adds a file and a line here.
-const LANGUAGES = {
-  en: { messages: en, direction: "ltr" },
-  de: { messages: withEnglish(en, de), direction: "ltr" },
+export const LANGUAGES = {
+  en: { name: "English", messages: en, direction: "ltr" },
+  de: { name: "Deutsch", messages: withEnglish(en, de), direction: "ltr" },
 } as const;
 
 export type Locale = keyof typeof LANGUAGES;
 
-const Context = createContext<{ locale: Locale; messages: Messages }>({ locale: "en", messages: en });
+const Context = createContext<{ locale: Locale; messages: Messages; choose: (locale: Locale) => void }>({
+  locale: "en",
+  messages: en,
+  choose: () => {},
+});
 
 export function useMessages() {
   return useContext(Context);
 }
 
-/** The language named by "?lang=" until there is a language switcher; otherwise English. */
-function chosenLocale(): Locale {
-  const lang = new URLSearchParams(location.search).get("lang");
-  return lang && Object.hasOwn(LANGUAGES, lang) ? (lang as Locale) : "en";
+/** Where the browser keeps the language chosen on the page. */
+const STORED = "lang";
+
+function supported(code: string | null | undefined): code is Locale {
+  return !!code && Object.hasOwn(LANGUAGES, code);
 }
 
-/** Renders nothing until the language is known, so that the map is created once, in it. */
+function storedLocale(): string | null {
+  try {
+    return localStorage.getItem(STORED);
+  } catch {
+    // The browser may refuse storage; the choice then lasts as long as the page.
+    return null;
+  }
+}
+
+/** "?lang=" of a link, else the choice made earlier, else the browser's preference, else English. */
+function initialLocale(): Locale {
+  const linked = new URLSearchParams(location.search).get("lang");
+  if (supported(linked)) return linked;
+  const stored = storedLocale();
+  if (supported(stored)) return stored;
+  return navigator.languages.map((tag) => tag.split("-")[0].toLowerCase()).find(supported) ?? "en";
+}
+
+/** Renders nothing until the language is known, so that the map is created in it. */
 export function MessagesProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale | null>(null);
 
-  useEffect(() => setLocale(chosenLocale()), []);
+  useEffect(() => setLocale(initialLocale()), []);
   useEffect(() => {
     if (!locale) return;
     const { direction } = LANGUAGES[locale];
@@ -48,12 +71,30 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = direction;
   }, [locale]);
 
+  function choose(chosen: Locale) {
+    try {
+      localStorage.setItem(STORED, chosen);
+    } catch {
+      // See storedLocale().
+    }
+    // A "lang" from a link would override the choice on the next load.
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      // Keeps the slash in "?place=node/123" readable.
+      url.search = url.searchParams.toString().replaceAll("%2F", "/");
+      history.replaceState(history.state, "", url);
+    }
+    setLocale(chosen);
+  }
+
   const { messages } = LANGUAGES[locale ?? "en"];
   return (
-    <Context value={{ locale: locale ?? "en", messages }}>
+    <Context value={{ locale: locale ?? "en", messages, choose }}>
       {/* Here and not in the page's metadata, so that it follows the language. */}
       <title>{messages.title}</title>
-      {locale && children}
+      {/* Built anew in another language: the address holds the view and the selected place. */}
+      {locale && <Fragment key={locale}>{children}</Fragment>}
     </Context>
   );
 }

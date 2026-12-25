@@ -6,6 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { fetchPlace, type PlaceId } from "@/lib/api";
 import { useMessages } from "@/lib/i18n";
 import { placeInAddress, showPlaceInAddress } from "@/lib/placeAddress";
+import { labelsIn } from "./basemap";
 import { addPlaces } from "./placeLayers";
 import PlacePanel, { type PanelState } from "./PlacePanel";
 
@@ -39,7 +40,7 @@ function reveal(map: maplibregl.Map, center: [number, number], shared: boolean) 
 }
 
 export default function MosqueMap() {
-  const { messages } = useMessages();
+  const { locale, messages } = useMessages();
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map>(null);
   const flyToSelected = useRef(false);
@@ -52,16 +53,17 @@ export default function MosqueMap() {
     setSelected(shared);
     const created = new maplibregl.Map({
       container: container.current!,
-      style: STYLE_URL,
       center: [20, 25],
       zoom: 2,
       // Position and zoom in the address, to reload or share a view.
       hash: true,
       // Added below, without the library's own credit, to keep it short.
       attributionControl: false,
-      // The names of the controls; the basemap has its own labels.
+      // The names of the controls.
       locale: messages.map,
     });
+    // Set here and not above, to change the labels before they are first drawn.
+    created.setStyle(STYLE_URL, { transformStyle: (_, style) => labelsIn(style, locale) });
     // Without "compact", the whole line shows where the map is wide enough.
     created.addControl(new maplibregl.AttributionControl({}));
     created.addControl(new maplibregl.NavigationControl());
@@ -83,9 +85,13 @@ export default function MosqueMap() {
     created.once("load", () => (folding = window.setTimeout(() => foldAttribution(created), ATTRIBUTION_MS)));
     return () => {
       window.clearTimeout(folding);
+      // Removing a map also removes its position from the address, which the
+      // map built in another language starts from.
+      const view = location.hash;
       created.remove();
+      history.replaceState(history.state, "", view || location.href);
     };
-  }, [messages]);
+  }, [locale, messages]);
 
   useEffect(() => {
     if (!selected) return;

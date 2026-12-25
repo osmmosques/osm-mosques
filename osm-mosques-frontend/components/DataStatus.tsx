@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { fetchMeta, type Meta } from "@/lib/api";
 import { useMessages } from "@/lib/i18n";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 /** Title, number of places and age of the data, over the map. */
 export default function DataStatus() {
@@ -16,7 +17,10 @@ export default function DataStatus() {
 
   return (
     <header className="status">
-      <h1>{messages.title}</h1>
+      <div className="heading">
+        <h1>{messages.title}</h1>
+        <LanguageSwitcher />
+      </div>
       {failed && <p>{messages.dataUnavailable}</p>}
       {meta && (
         <p>
