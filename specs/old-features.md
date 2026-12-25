@@ -1,6 +1,6 @@
 # Features of the first implementation
 
-Read from the branch `old` (2014-2021): `antique-webapp` (the full
+Read from the code of the first site (2014-2021): `antique-webapp` (the full
 application) and `monolith` (a later, smaller rewrite). The scripts that fetched
 the data were kept apart and are not covered.
 
