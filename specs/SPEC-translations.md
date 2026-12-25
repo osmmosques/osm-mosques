@@ -11,4 +11,8 @@
 - Translated: page, place details and names of the map controls. OSM values and
   names stay as recorded, except common ones such as wheelchair access.
 - German is required before the site goes live.
-- Language choice: until there is a switcher, English unless `?lang=de`.
+- Language choice: `?lang=` of a link, else the choice made with the selector on
+  the page, else the first of the browser's languages that there is, else
+  English. The choice is kept in the browser only.
+- Basemap labels show the name in the chosen language where the map data has
+  one; names in other scripts stay below or beside it.
