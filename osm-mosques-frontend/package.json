@@ -5,7 +5,8 @@
   "scripts": {
     "predev": "node scripts/copy-map-worker.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-map-worker.mjs",
+    "check-messages": "node scripts/check-messages.mjs",
+    "prebuild": "node scripts/check-messages.mjs && node scripts/copy-map-worker.mjs",
     "build": "next build",
     "start": "next start"
   },

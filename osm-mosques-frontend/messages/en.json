@@ -30,5 +30,19 @@
     "zawiyah": "Zawiyah",
     "eidgah": "Eidgah"
   },
-  "openWheelmap": "Open on Wheelmap"
+  "openWheelmap": "Open on Wheelmap",
+  "wheelchairValues": {
+    "yes": "yes",
+    "no": "no",
+    "limited": "limited",
+    "designated": "designated"
+  },
+  "map": {
+    "GeolocateControl.FindMyLocation": "Find my location",
+    "GeolocateControl.LocationNotAvailable": "Location not available",
+    "NavigationControl.ZoomIn": "Zoom in",
+    "NavigationControl.ZoomOut": "Zoom out",
+    "NavigationControl.ResetBearing": "Reset bearing to north",
+    "AttributionControl.ToggleAttribution": "Toggle attribution"
+  }
 }

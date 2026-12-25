@@ -9,6 +9,10 @@ export function placeInAddress(): PlaceId | null {
 
 export function showPlaceInAddress(place: PlaceId | null) {
   const url = new URL(location.href);
-  url.search = place ? `?place=${place.type}/${place.id}` : "";
+  // Other parameters, such as the language, stay. The slash is readable as it is.
+  url.searchParams.delete("place");
+  const others = url.searchParams.toString();
+  const selected = place ? `place=${place.type}/${place.id}` : "";
+  url.search = [others, selected].filter(Boolean).join("&");
   history.replaceState(history.state, "", url);
 }

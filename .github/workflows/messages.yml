@@ -1,0 +1,26 @@
+# Checks the translations, above all the changes a translation service proposes.
+name: Translations
+
+on:
+  pull_request:
+    paths:
+      - "osm-mosques-frontend/messages/**"
+      - "osm-mosques-frontend/scripts/check-messages.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "osm-mosques-frontend/messages/**"
+      - "osm-mosques-frontend/scripts/check-messages.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node osm-mosques-frontend/scripts/check-messages.mjs

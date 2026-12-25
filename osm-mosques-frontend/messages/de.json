@@ -1,0 +1,48 @@
+{
+  "title": "Moscheen der Welt",
+  "mapLabel": "Karte der Moscheen",
+  "placeCount": "{count} Orte",
+  "dataDate": "Datenstand {date}",
+  "dataUnavailable": "Die Daten sind gerade nicht verfügbar.",
+  "dataAttribution": "Moscheen © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+  "unnamed": "Ort ohne Namen",
+  "viewOnOsm": "Auf OpenStreetMap ansehen",
+  "close": "Schließen",
+  "loading": "Wird geladen …",
+  "placeMissing": "Dieser Ort ist nicht auf der Karte.",
+  "address": "Adresse",
+  "denomination": "Glaubensrichtung",
+  "openingHours": "Öffnungszeiten",
+  "wheelchair": "Rollstuhlzugang",
+  "phone": "Telefon",
+  "website": "Website",
+  "littleRecorded": "Über diesen Ort ist wenig erfasst. Sie können Angaben in OpenStreetMap ergänzen.",
+  "editInId": "In iD bearbeiten",
+  "editInJosm": "In JOSM bearbeiten",
+  "history": "Versionsgeschichte",
+  "lastChanged": "Zuletzt in OpenStreetMap geändert am {date}",
+  "kinds": {
+    "mosque": "Moschee",
+    "prayer_room": "Gebetsraum",
+    "shrine": "Schrein",
+    "imamzadeh": "Imamzadeh",
+    "husayniyyah": "Husainiya",
+    "zawiyah": "Zawiya",
+    "eidgah": "Eidgah"
+  },
+  "openWheelmap": "Auf Wheelmap öffnen",
+  "wheelchairValues": {
+    "yes": "ja",
+    "no": "nein",
+    "limited": "eingeschränkt",
+    "designated": "dafür vorgesehen"
+  },
+  "map": {
+    "GeolocateControl.FindMyLocation": "Meinen Standort finden",
+    "GeolocateControl.LocationNotAvailable": "Standort nicht verfügbar",
+    "NavigationControl.ZoomIn": "Vergrößern",
+    "NavigationControl.ZoomOut": "Verkleinern",
+    "NavigationControl.ResetBearing": "Nach Norden ausrichten",
+    "AttributionControl.ToggleAttribution": "Quellenangaben ein- oder ausblenden"
+  }
+}

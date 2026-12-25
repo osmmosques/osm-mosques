@@ -1,18 +1,17 @@
 import * as maplibregl from "maplibre-gl";
 import { type PlaceFeature, type PlaceId, placeTiles } from "@/lib/api";
-import { messages } from "@/lib/messages";
 
 const SOURCE = "places";
 const COLOR = "#0b6e4f";
 
 /** Draws the places on a loaded map and makes them clickable. */
-export function addPlaces(map: maplibregl.Map, onSelect: (place: PlaceId) => void) {
+export function addPlaces(map: maplibregl.Map, attribution: string, onSelect: (place: PlaceId) => void) {
   const tiles = placeTiles(window.location.origin);
   map.addSource(SOURCE, {
     type: "vector",
     tiles: [tiles.url],
     maxzoom: tiles.maxZoom,
-    attribution: messages.dataAttribution,
+    attribution,
   });
   const layer = { source: SOURCE, "source-layer": tiles.layer };
   map.addLayer({

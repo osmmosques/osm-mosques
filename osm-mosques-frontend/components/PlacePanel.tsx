@@ -1,13 +1,14 @@
 "use client";
 
 import type { PlaceDetails } from "@/lib/api";
-import { locale, messages } from "@/lib/messages";
+import { type Locale, useMessages } from "@/lib/i18n";
 import { historyUrl, idEditorUrl, josmUrl, osmUrl, wheelmapUrl } from "@/lib/osm";
 
 export type PanelState = { status: "loading" | "missing" | "failed" } | { status: "found"; place: PlaceDetails };
 
 /** The details of the selected place. Everything from OSM is inserted as text. */
 export default function PlacePanel({ state, onClose }: { state: PanelState; onClose: () => void }) {
+  const { messages } = useMessages();
   return (
     <aside className="place-panel" aria-live="polite">
       <button type="button" onClick={onClose} aria-label={messages.close}>
@@ -22,6 +23,7 @@ export default function PlacePanel({ state, onClose }: { state: PanelState; onCl
 }
 
 function Details({ place }: { place: PlaceDetails }) {
+  const { locale, messages } = useMessages();
   const address = place.address;
   const street = [address?.street, address?.housenumber].filter(Boolean).join(" ");
   const town = [address?.postcode, address?.city].filter(Boolean).join(" ");
@@ -33,7 +35,10 @@ function Details({ place }: { place: PlaceDetails }) {
   }
   if (place.denomination) rows.push([messages.denomination, words(place.denomination)]);
   if (place.openingHours) rows.push([messages.openingHours, place.openingHours]);
-  if (place.wheelchair) rows.push([messages.wheelchair, words(place.wheelchair), wheelmapUrl(place)]);
+  if (place.wheelchair) {
+    const access = messages.wheelchairValues[place.wheelchair as keyof typeof messages.wheelchairValues];
+    rows.push([messages.wheelchair, access ?? words(place.wheelchair), wheelmapUrl(place)]);
+  }
   if (place.phone) rows.push([messages.phone, <bdi key="phone">{place.phone}</bdi>]);
   if (place.website) {
     rows.push([
@@ -54,7 +59,7 @@ function Details({ place }: { place: PlaceDetails }) {
             .filter(([, name]) => name !== place.name)
             .map(([language, name]) => (
               <li key={language}>
-                <span>{languageName(language)}</span> <bdi lang={language}>{name}</bdi>
+                <span>{languageName(language, locale)}</span> <bdi lang={language}>{name}</bdi>
               </li>
             ))}
         </ul>
@@ -116,7 +121,7 @@ function words(value: string): string {
   return value.replaceAll("_", " ").replaceAll(";", ", ");
 }
 
-function languageName(code: string): string {
+function languageName(code: string, locale: Locale): string {
   try {
     return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
   } catch {
