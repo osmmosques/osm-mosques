@@ -6,4 +6,7 @@
 - [ ] Map and place details
 - [ ] First deployment
 - [ ] Links into OSM editors
+- [ ] Statistics
+- [ ] Public site: pages, imprint, translations
+- [ ] Map tools and data quality views
 - [ ] Login and editing
