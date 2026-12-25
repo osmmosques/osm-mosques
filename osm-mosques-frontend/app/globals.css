@@ -31,9 +31,82 @@ main,
   font-size: 0.8rem;
 }
 
-.place-popup {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.place-panel {
+  position: absolute;
+  inset-block-start: 70px;
+  inset-inline-start: 10px;
+  inline-size: 320px;
+  max-block-size: calc(100% - 110px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 6px #0004;
+  color: #1b1b1b;
   font-family: system-ui, sans-serif;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.place-panel button {
+  float: inline-end;
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.place-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.place-panel .kind,
+.place-panel .version {
+  color: #5c5c5c;
+}
+
+.place-panel .kind {
+  margin-block-start: 2px;
+}
+
+.place-panel .names {
+  padding: 0;
+  list-style: none;
+}
+
+.place-panel .names span {
+  color: #5c5c5c;
+}
+
+.place-panel dl > div {
+  margin-block-end: 8px;
+}
+
+.place-panel dt {
+  color: #5c5c5c;
+  font-size: 0.75rem;
+}
+
+.place-panel dd {
+  margin: 0;
+}
+
+.place-panel nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+/* On a narrow screen: a sheet at the bottom, above the attribution. MosqueMap
+   uses the same width to keep the selected place above the sheet. */
+@media (max-width: 600px) {
+  .place-panel {
+    inset-block-start: auto;
+    inset-block-end: 60px;
+    inset-inline-end: 10px;
+    inline-size: auto;
+    max-block-size: 50%;
+  }
 }

@@ -1,13 +1,12 @@
 import * as maplibregl from "maplibre-gl";
-import { type PlaceFeature, placeTiles } from "@/lib/api";
+import { type PlaceFeature, type PlaceId, placeTiles } from "@/lib/api";
 import { messages } from "@/lib/messages";
-import { osmUrl } from "@/lib/osm";
 
 const SOURCE = "places";
 const COLOR = "#0b6e4f";
 
 /** Draws the places on a loaded map and makes them clickable. */
-export function addPlaces(map: maplibregl.Map) {
+export function addPlaces(map: maplibregl.Map, onSelect: (place: PlaceId) => void) {
   const tiles = placeTiles(window.location.origin);
   map.addSource(SOURCE, {
     type: "vector",
@@ -63,32 +62,13 @@ export function addPlaces(map: maplibregl.Map) {
     map.easeTo({ center, zoom: map.getZoom() + 2 });
   });
   map.on("click", "places", (event) => {
-    const [feature] = event.features!;
-    new maplibregl.Popup({ offset: 10 })
-      .setLngLat(position(feature))
-      .setDOMContent(popupContent(feature.properties as PlaceFeature))
-      .addTo(map);
+    const place = event.features![0].properties as PlaceFeature;
+    if (place.count === undefined) onSelect({ type: place.type, id: place.id });
   });
   for (const id of ["clusters", "places"]) {
     map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
   }
-}
-
-// Built from DOM nodes: names come from OpenStreetMap and are never read as HTML.
-function popupContent(place: PlaceFeature): HTMLElement {
-  const content = document.createElement("div");
-  if (place.count !== undefined) return content;
-  const name = content.appendChild(document.createElement("strong"));
-  name.dir = "auto";
-  name.textContent = place.name ?? messages.unnamed;
-  const link = content.appendChild(document.createElement("a"));
-  link.href = osmUrl(place.type, place.id);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = messages.viewOnOsm;
-  content.className = "place-popup";
-  return content;
 }
 
 function position(feature: maplibregl.MapGeoJSONFeature): [number, number] {

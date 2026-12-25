@@ -6,5 +6,28 @@
   "dataUnavailable": "The data is not available at the moment.",
   "dataAttribution": "Mosque data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
   "unnamed": "Unnamed place",
-  "viewOnOsm": "View on OpenStreetMap"
+  "viewOnOsm": "View on OpenStreetMap",
+  "close": "Close",
+  "loading": "Loading…",
+  "placeMissing": "This place is not on the map.",
+  "address": "Address",
+  "denomination": "Denomination",
+  "openingHours": "Opening hours",
+  "wheelchair": "Wheelchair access",
+  "phone": "Phone",
+  "website": "Website",
+  "littleRecorded": "Little is recorded about this place. You can add details in OpenStreetMap.",
+  "editInId": "Edit in iD",
+  "editInJosm": "Edit in JOSM",
+  "history": "History",
+  "lastChanged": "Last changed in OpenStreetMap on {date}",
+  "kinds": {
+    "mosque": "Mosque",
+    "prayer_room": "Prayer room",
+    "shrine": "Shrine",
+    "imamzadeh": "Imamzadeh",
+    "husayniyyah": "Husayniyyah",
+    "zawiyah": "Zawiyah",
+    "eidgah": "Eidgah"
+  }
 }

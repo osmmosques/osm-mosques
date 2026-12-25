@@ -1,3 +1,26 @@
-export function osmUrl(type: "node" | "way" | "relation", id: number): string {
+import type { PlaceDetails, PlaceId } from "@/lib/api";
+
+export function osmUrl({ type, id }: PlaceId): string {
   return `https://www.openstreetmap.org/${type}/${id}`;
+}
+
+export function historyUrl(place: PlaceId): string {
+  return `${osmUrl(place)}/history`;
+}
+
+export function idEditorUrl({ type, id }: PlaceId): string {
+  return `https://www.openstreetmap.org/edit?editor=id&${type}=${id}`;
+}
+
+/** JOSM's remote control, on the visitor's own computer: loads the surroundings and selects the object. */
+export function josmUrl({ type, id, lat, lon }: PlaceDetails): string {
+  const margin = 0.001;
+  const box = new URLSearchParams({
+    left: (lon - margin).toFixed(7),
+    right: (lon + margin).toFixed(7),
+    top: (lat + margin).toFixed(7),
+    bottom: (lat - margin).toFixed(7),
+    select: `${type}${id}`,
+  });
+  return `http://127.0.0.1:8111/load_and_zoom?${box}`;
 }
