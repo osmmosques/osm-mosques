@@ -23,6 +23,8 @@ Next.js, TypeScript, MapLibre GL.
   single points. A click on a cluster zooms in; a click on a place opens its
   details (`SPEC-place-details.md`).
 - Over the map: title, number of places, date of the data.
+- Attribution stays short. On a narrow screen it folds into a button after five
+  seconds, on dragging the map and when details open.
 - Position and zoom are in the address, so a view can be shared.
 - Names from OSM are inserted as text, never as HTML.
 - MapLibre's worker is a separate module. The build copies it into `public/`
