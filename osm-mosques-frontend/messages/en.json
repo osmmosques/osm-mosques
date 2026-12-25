@@ -4,7 +4,7 @@
   "placeCount": "{count} places",
   "dataDate": "data from {date}",
   "dataUnavailable": "The data is not available at the moment.",
-  "dataAttribution": "Mosque data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+  "dataAttribution": "Mosques © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
   "unnamed": "Unnamed place",
   "viewOnOsm": "View on OpenStreetMap",
   "close": "Close",

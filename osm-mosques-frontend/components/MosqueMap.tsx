@@ -17,6 +17,14 @@ const PLACE_ZOOM = 16;
 // Copied there by scripts/copy-map-worker.mjs.
 maplibregl.setWorkerUrl(`/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
 
+/** How long a narrow screen shows the whole attribution before it folds into its button. */
+const ATTRIBUTION_MS = 5000;
+
+/** What MapLibre itself does when the map is dragged; only a narrow map has the button. */
+function foldAttribution(map: maplibregl.Map) {
+  map.getContainer().querySelector(".maplibregl-ctrl-attrib.maplibregl-compact")?.classList.remove("maplibregl-compact-show");
+}
+
 /**
  * Moves the map to a shared place. On a narrow screen also to a clicked one:
  * the details sheet takes the lower part of the map, where the place may be.
@@ -45,7 +53,11 @@ export default function MosqueMap() {
       zoom: 2,
       // Position and zoom in the address, to reload or share a view.
       hash: true,
+      // Added below, without the library's own credit, to keep it short.
+      attributionControl: false,
     });
+    // Without "compact", the whole line shows where the map is wide enough.
+    created.addControl(new maplibregl.AttributionControl({}));
     created.addControl(new maplibregl.NavigationControl());
     created.on("load", () =>
       addPlaces(created, (place) => {
@@ -54,7 +66,12 @@ export default function MosqueMap() {
       }),
     );
     map.current = created;
-    return () => created.remove();
+    let folding: number | undefined;
+    created.once("load", () => (folding = window.setTimeout(() => foldAttribution(created), ATTRIBUTION_MS)));
+    return () => {
+      window.clearTimeout(folding);
+      created.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -62,6 +79,7 @@ export default function MosqueMap() {
     const request = new AbortController();
     let marker: maplibregl.Marker | undefined;
     setPanel({ status: "loading" });
+    foldAttribution(map.current!);
     fetchPlace(selected, request.signal).then(
       (place) => {
         if (!place) return setPanel({ status: "missing" });
