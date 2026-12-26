@@ -1,12 +1,18 @@
 # Map tools
 
+Decisions: `../specs/SPEC-frontend.md`, "Search and backgrounds".
+
 - [x] Locate me: zoom to where the user is (position stays in the browser)
-- [ ] Search for a town or address: decide on a service first, it sees what
-      visitors type (Photon or Nominatim, public or self-hosted)
+
+Before the site goes public, in this order:
+
+- [ ] Basemap selector, as the first site had: OpenFreeMap Liberty, Bright,
+      Positron
 - [ ] Search for a mosque by name
-- [ ] Basemap selector, as the first site had: the other OpenFreeMap styles
-      first, aerial imagery once there is a source
-- [ ] Aerial imagery as a second background: find a source whose terms allow
-      it
-- [ ] Street-level imagery on a place, for example Mapillary (#34, #50)
+- [ ] Search for a town or address (Photon, through the backend)
+
+Afterwards:
+
 - [ ] A marker given in the address (#115)
+- [ ] Link from a place to street-level imagery on Mapillary (#34, #50)
+- [ ] Aerial imagery as a second background, once a source is found
