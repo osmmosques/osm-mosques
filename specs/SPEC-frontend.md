@@ -12,7 +12,8 @@ Next.js, TypeScript, MapLibre GL.
 
 - The browser talks to its own origin (`/api`) and to the basemap provider,
   nobody else. No external fonts, scripts or analytics.
-- Basemap: OpenFreeMap. It is one constant, to be made configurable.
+- Basemap: OpenFreeMap, in the styles Liberty (default), Bright and Positron,
+  chosen on the map. `?map=` of a link wins over the choice kept in the browser.
 - Direction and language are set on the page, and styles use logical
   properties, so that Arabic works later.
 
@@ -31,7 +32,7 @@ Next.js, TypeScript, MapLibre GL.
 - MapLibre's worker is a separate module. The build copies it into `public/`
   under its version; without it no map is drawn.
 
-## Search and backgrounds (planned)
+## Search and imagery (planned)
 
 - Mosques by name are searched in our own database.
 - Towns and addresses are searched with Photon, asked by our backend, so that
@@ -39,7 +40,6 @@ Next.js, TypeScript, MapLibre GL.
   limited. The public Photon server serves as long as the load stays small;
   after that we host our own. The public Nominatim server is not used: it
   forbids search while typing.
-- Backgrounds: styles of OpenFreeMap, the choice kept in the browser.
 - No aerial imagery until a source has terms that allow it and detail enough to
   show buildings.
 - Street-level imagery: a link from a place to Mapillary, nothing embedded.
