@@ -6,11 +6,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { fetchPlace, type PlaceId } from "@/lib/api";
 import { useMessages } from "@/lib/i18n";
 import { placeInAddress, showPlaceInAddress } from "@/lib/placeAddress";
-import { labelsIn } from "./basemap";
-import { addPlaces } from "./placeLayers";
+import { type Basemap, basemapControl, initialBasemap, restyle, styleUrl } from "./basemap";
+import { addPlaces, PLACES_SOURCE } from "./placeLayers";
 import PlacePanel, { type PanelState } from "./PlacePanel";
-
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 /** The zoom a shared place is shown at, if the address has no position of its own. */
 const PLACE_ZOOM = 16;
@@ -63,7 +61,13 @@ export default function MosqueMap() {
       locale: messages.map,
     });
     // Set here and not above, to change the labels before they are first drawn.
-    created.setStyle(STYLE_URL, { transformStyle: (_, style) => labelsIn(style, locale) });
+    const show = (basemap: Basemap) =>
+      created.setStyle(styleUrl(basemap), {
+        transformStyle: (previous, next) => restyle(previous, next, locale, PLACES_SOURCE),
+      });
+    const basemap = initialBasemap();
+    show(basemap);
+    created.addControl(basemapControl(basemap, messages.basemap, show), "bottom-left");
     // Without "compact", the whole line shows where the map is wide enough.
     created.addControl(new maplibregl.AttributionControl({}));
     created.addControl(new maplibregl.NavigationControl());

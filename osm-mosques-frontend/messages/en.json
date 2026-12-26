@@ -2,6 +2,7 @@
   "title": "Mosques of the world",
   "mapLabel": "Map of mosques",
   "language": "Language",
+  "basemap": "Background map",
   "placeCount": "{count} places",
   "dataDate": "data from {date}",
   "dataUnavailable": "The data is not available at the moment.",

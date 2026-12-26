@@ -3,6 +3,7 @@
 import { createContext, Fragment, type ReactNode, useContext, useEffect, useState } from "react";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
+import { choosePreference, preference } from "./preference";
 
 export type Messages = typeof en;
 
@@ -34,29 +35,17 @@ export function useMessages() {
   return useContext(Context);
 }
 
-/** Where the browser keeps the language chosen on the page. */
-const STORED = "lang";
-
-function supported(code: string | null | undefined): code is Locale {
-  return !!code && Object.hasOwn(LANGUAGES, code);
-}
-
-function storedLocale(): string | null {
-  try {
-    return localStorage.getItem(STORED);
-  } catch {
-    // The browser may refuse storage; the choice then lasts as long as the page.
-    return null;
-  }
+function supported(code: string): code is Locale {
+  return Object.hasOwn(LANGUAGES, code);
 }
 
 /** "?lang=" of a link, else the choice made earlier, else the browser's preference, else English. */
 function initialLocale(): Locale {
-  const linked = new URLSearchParams(location.search).get("lang");
-  if (supported(linked)) return linked;
-  const stored = storedLocale();
-  if (supported(stored)) return stored;
-  return navigator.languages.map((tag) => tag.split("-")[0].toLowerCase()).find(supported) ?? "en";
+  return (
+    preference("lang", supported) ??
+    navigator.languages.map((tag) => tag.split("-")[0].toLowerCase()).find(supported) ??
+    "en"
+  );
 }
 
 /** Renders nothing until the language is known, so that the map is created in it. */
@@ -72,19 +61,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
   }, [locale]);
 
   function choose(chosen: Locale) {
-    try {
-      localStorage.setItem(STORED, chosen);
-    } catch {
-      // See storedLocale().
-    }
-    // A "lang" from a link would override the choice on the next load.
-    const url = new URL(location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.delete("lang");
-      // Keeps the slash in "?place=node/123" readable.
-      url.search = url.searchParams.toString().replaceAll("%2F", "/");
-      history.replaceState(history.state, "", url);
-    }
+    choosePreference("lang", chosen);
     setLocale(chosen);
   }
 

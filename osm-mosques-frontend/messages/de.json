@@ -2,6 +2,7 @@
   "title": "Moscheen der Welt",
   "mapLabel": "Karte der Moscheen",
   "language": "Sprache",
+  "basemap": "Hintergrundkarte",
   "placeCount": "{count} Orte",
   "dataDate": "Datenstand {date}",
   "dataUnavailable": "Die Daten sind gerade nicht verfügbar.",
