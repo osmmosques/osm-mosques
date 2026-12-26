@@ -26,10 +26,10 @@
     "mosque": "Moschee",
     "prayer_room": "Gebetsraum",
     "shrine": "Schrein",
-    "imamzadeh": "Imamzadeh",
-    "husayniyyah": "Husainiya",
-    "zawiyah": "Zawiya",
-    "eidgah": "Eidgah"
+    "imamzadeh": "Imamzadeh (Grabschrein)",
+    "husayniyyah": "Husainiya (schiitisches Versammlungshaus)",
+    "zawiyah": "Zawiya (Sufi-Zentrum)",
+    "eidgah": "Eidgah (Festgebetsplatz)"
   },
   "openWheelmap": "Auf Wheelmap öffnen",
   "wheelchairValues": {
