@@ -1,12 +1,12 @@
 # Map tools
 
-Decisions: `../specs/SPEC-frontend.md`, "Search and backgrounds".
+Decisions: `../specs/SPEC-frontend.md`, "Search and imagery".
 
 - [x] Locate me: zoom to where the user is (position stays in the browser)
 
 Before the site goes public, in this order:
 
-- [ ] Basemap selector, as the first site had: OpenFreeMap Liberty, Bright,
+- [x] Basemap selector, as the first site had: OpenFreeMap Liberty, Bright,
       Positron
 - [ ] Search for a mosque by name
 - [ ] Search for a town or address (Photon, through the backend)
