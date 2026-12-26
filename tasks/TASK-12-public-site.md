@@ -9,8 +9,8 @@ Before the site is opened to the public.
       page and details
 - [ ] Set up Hosted Weblate (`SPEC-translations.md`); translating waits for
       later. Set up: project, component, README mention, first pull request
-      (#288) merged, translation licence Apache 2.0. Open: free hosting
-      approval before the trial ends (about 2027-01-08)
+      (#288) merged, translation licence Apache 2.0. Open: answer to the
+      request for free hosting, sent 2026-12-26 (trial ends about 2027-01-08)
 - [x] Language switcher: `finished/TASK-16-language-switcher.md`
 - [ ] Turkish; Arabic with right-to-left layout
 - [ ] Links from the old addresses (`/statistics`, `#zoom=..&lat=..&lon=..`)
