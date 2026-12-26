@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import { choosePreference, preference } from "@/lib/preference";
 
 // The backgrounds, all styles of OpenFreeMap. Their names are proper names.
-const BASEMAPS = { liberty: "Liberty", bright: "Bright", positron: "Positron" } as const;
+const BASEMAPS = { liberty: "Liberty", positron: "Positron", dark: "Dark" } as const;
 
 export type Basemap = keyof typeof BASEMAPS;
 
