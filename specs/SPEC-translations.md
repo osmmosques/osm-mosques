@@ -5,6 +5,8 @@
 - Translation service: Hosted Weblate. It reads the repository through its
   GitHub app and proposes its changes as pull requests. Machine translation only
   suggests, a person accepts.
+- Weblate's pull requests are merged with a merge commit, never squashed or
+  rebased: Weblate has to find its own commits again, or it runs into conflicts.
 - A translation may lack texts, which then show in English, but may not add keys
   or change placeholders and markup. The build and a GitHub workflow check
   this.
