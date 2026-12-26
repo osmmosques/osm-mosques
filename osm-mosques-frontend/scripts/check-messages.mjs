@@ -13,7 +13,10 @@ function flatten(object, prefix = "", into = new Map()) {
   return into;
 }
 
-const placeholders = (text) => (text.match(/\{\w+\}|<[^>]+>/g) ?? []).sort().join(" ");
+const marks = /\{\w+\}|<[^>]+>/g;
+const placeholders = (text) => (text.match(marks) ?? []).sort().join(" ");
+// An unclosed tag is none of the above, and HTML could still complete it.
+const strayMarkup = (text) => text.replace(marks, "").includes("<");
 
 const english = read("en.json");
 let errors = 0;
@@ -24,6 +27,9 @@ for (const file of readdirSync(dir).filter((name) => name.endsWith(".json") && n
     if (!text) console.warn(`${file}: not translated: ${key}`);
     else if (placeholders(text) !== placeholders(source)) {
       console.error(`${file}: placeholders or markup differ: ${key}`);
+      errors++;
+    } else if (strayMarkup(text) && !strayMarkup(source)) {
+      console.error(`${file}: "<" outside a tag: ${key}`);
       errors++;
     }
   }
