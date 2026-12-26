@@ -31,6 +31,19 @@ Next.js, TypeScript, MapLibre GL.
 - MapLibre's worker is a separate module. The build copies it into `public/`
   under its version; without it no map is drawn.
 
+## Search and backgrounds (planned)
+
+- Mosques by name are searched in our own database.
+- Towns and addresses are searched with Photon, asked by our backend, so that
+  the geocoder does not see who searches. Requests are delayed while typing and
+  limited. The public Photon server serves as long as the load stays small;
+  after that we host our own. The public Nominatim server is not used: it
+  forbids search while typing.
+- Backgrounds: styles of OpenFreeMap, the choice kept in the browser.
+- No aerial imagery until a source has terms that allow it and detail enough to
+  show buildings.
+- Street-level imagery: a link from a place to Mapillary, nothing embedded.
+
 ## Build and development
 
 Node runs only in a container (`docker-node.sh`, image in `pom.xml`):
