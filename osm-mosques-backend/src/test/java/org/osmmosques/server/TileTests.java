@@ -27,7 +27,7 @@ class TileTests {
     @Container
     @ServiceConnection
     static final PostgreSQLContainer DB = new PostgreSQLContainer(
-            DockerImageName.parse("postgis/postgis:18-3.7-alpine").asCompatibleSubstituteFor("postgres"));
+            DockerImageName.parse("postgis/postgis:19-3.7-alpine").asCompatibleSubstituteFor("postgres"));
 
     @Autowired
     MockMvc mvc;
