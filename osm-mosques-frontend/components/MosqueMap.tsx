@@ -67,7 +67,6 @@ export default function MosqueMap() {
       });
     const basemap = initialBasemap();
     show(basemap);
-    created.addControl(basemapControl(basemap, messages.basemap, show), "bottom-left");
     // Without "compact", the whole line shows where the map is wide enough.
     created.addControl(new maplibregl.AttributionControl({}));
     created.addControl(new maplibregl.NavigationControl());
@@ -78,6 +77,8 @@ export default function MosqueMap() {
         fitBoundsOptions: { maxZoom: LOCATE_ZOOM },
       }),
     );
+    // Not in a bottom corner: the unfolded attribution covers those on a phone.
+    created.addControl(basemapControl(basemap, messages.basemap, show), "top-right");
     created.on("load", () =>
       addPlaces(created, messages.dataAttribution, (place) => {
         setSelected(place);
