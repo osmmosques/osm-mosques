@@ -2,8 +2,8 @@
 
 - Texts are in `osm-mosques-frontend/messages/`, one JSON file per language.
   English is the source.
-- Translation service: Hosted Weblate. It reads the repository through its
-  GitHub app and proposes its changes as pull requests. Machine translation only
+- Translation service: Hosted Weblate. A webhook tells it about pushes,
+  and it proposes its changes as pull requests. Machine translation only
   suggests, a person accepts.
 - Weblate's pull requests are merged with a merge commit, never squashed or
   rebased: Weblate has to find its own commits again, or it runs into conflicts.

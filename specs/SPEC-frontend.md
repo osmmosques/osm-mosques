@@ -23,7 +23,9 @@ Next.js, TypeScript, MapLibre GL.
 - Places come from the backend's vector tiles: clusters with their count, then
   single points. A click on a cluster zooms in; a click on a place opens its
   details (`SPEC-place-details.md`).
-- Over the map: title, number of places, date of the data.
+- Over the map: title, language selector, number of places, date of the data.
+- The basemap selector sits with the other controls at the top right: the
+  unfolded attribution covers the bottom corners of a phone.
 - Attribution stays short. On a narrow screen it folds into a button after five
   seconds, on dragging the map and when details open.
 - A button moves the map to the user's position. The position is not sent to the
@@ -37,10 +39,16 @@ Next.js, TypeScript, MapLibre GL.
 
 - Mosques by name are searched in our own database.
 - Towns and addresses are searched with Photon, asked by our backend, so that
-  the geocoder does not see who searches. Requests are delayed while typing and
-  limited. The public Photon server serves as long as the load stays small;
-  after that we host our own. The public Nominatim server is not used: it
-  forbids search while typing.
+  the geocoder does not see who searches. It does get the search text, which
+  the privacy notice says.
+- A search starts when the visitor presses Enter, not while typing. The backend
+  caches answers and limits requests.
+- The geocoder's address is a setting. komoot's public instance
+  (`photon.komoot.io`: worldwide, no key, fair use, no guarantee) serves as long
+  as the load stays small; after that we host our own. A worldwide one needs
+  about 95 GB of disk and twice that while updating, and the ready-made
+  databases know only English, German, French and local names (2026-12-27).
+  The public Nominatim server is not used.
 - No aerial imagery until a source has terms that allow it and detail enough to
   show buildings.
 - Street-level imagery: a link from a place to Mapillary, nothing embedded.

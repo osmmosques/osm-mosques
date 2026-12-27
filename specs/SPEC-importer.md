@@ -20,7 +20,7 @@ scheduler is outside the application.
 There is no transaction around the whole import. While a run is in progress the
 map may show a mix of old and new data.
 
-A run that fails, or that returns implausibly little (proposal: more than 5 %
+A run that fails, or that returns implausibly little (by default more than 5 %
 fewer places than the last successful one of the same area), deletes nothing and ends as
 `FAILED` or `REJECTED`. What it already wrote stays; the next successful run
 puts it right.
