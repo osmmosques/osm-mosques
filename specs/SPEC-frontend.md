@@ -12,8 +12,9 @@ Next.js, TypeScript, MapLibre GL.
 
 - The browser talks to its own origin (`/api`) and to the basemap provider,
   nobody else. No external fonts, scripts or analytics.
-- Basemap: OpenFreeMap, in the styles Liberty (default), Positron and Dark,
-  chosen on the map. `?map=` of a link wins over the choice kept in the browser.
+- Basemap: OpenFreeMap, in the styles Liberty (default), Positron, Dark and
+  Fiord, chosen on the map. `?map=` of a link wins over the choice kept in the
+  browser. Which styles to offer is decided again before launch.
 - Direction and language are set on the page, and styles use logical
   properties, so that Arabic works later.
 
