@@ -5,6 +5,8 @@ Before the site is opened to the public.
 - [ ] Navigation: map, statistics, about, blog, contact
 - [ ] Imprint and privacy notice for the new application (those on the blog
       describe the old one)
+- [ ] Cookie banner, or the finding that none is needed:
+      `TASK-23-cookie-banner.md`
 - [x] German, required before going live: translation framework, translated
       page and details
 - [ ] Set up Hosted Weblate (`SPEC-translations.md`); translating waits for
