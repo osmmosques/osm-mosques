@@ -7,7 +7,7 @@ Decisions: `../specs/SPEC-frontend.md`, "Search and imagery".
 Before the site goes public, in this order:
 
 - [x] Basemap selector, as the first site had: OpenFreeMap Liberty, Positron,
-      Dark
+      Dark, Fiord
 - [ ] Search for a mosque by name
 - [ ] Search for a town or address (Photon, through the backend)
 

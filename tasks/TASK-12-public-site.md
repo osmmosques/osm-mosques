@@ -14,6 +14,8 @@ Before the site is opened to the public.
       (#288) merged, translation licence Apache 2.0. Open: answer to the
       request for free hosting, sent 2026-12-26 (trial ends about 2027-01-08)
 - [x] Language switcher: `finished/TASK-16-language-switcher.md`
+- [ ] Revisit which basemap styles to offer (now all of Liberty, Positron,
+      Dark and Fiord)
 - [ ] Turkish; Arabic with right-to-left layout
 - [ ] Links from the old addresses (`/statistics`, `#zoom=..&lat=..&lon=..`)
 - [ ] taginfo project file, listing the tags that are read
