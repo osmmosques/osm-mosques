@@ -2,9 +2,9 @@
 
 - [x] GitHub: build and test (`./mvnw verify`, which needs Docker for the
       database tests) on pushes and pull requests
-- [ ] Dependency updates: nothing proposes any for this repository, including
-      the database image the tests use. The Dependabot runs that failed on
-      2026-12-24 have not recurred; there is no configuration for it here
+- [ ] Dependency updates with Renovate. Configured in `renovate.json`; open:
+      install the Renovate app for this repository only, then check its first
+      pull requests
 - [ ] Container images: build, tag and publish
 - [ ] Deployment, kept outside this repository
 
