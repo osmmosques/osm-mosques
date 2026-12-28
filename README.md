@@ -4,6 +4,14 @@ A map of the world's mosques, as recorded in
 [OpenStreetMap](https://www.openstreetmap.org). The project was restarted in
 December 2026 (see [HISTORY.md](HISTORY.md)); the new site is not public yet.
 
+## Borders and names
+
+This project follows OpenStreetMap. It takes no side in political disputes and
+does not discuss them here. See how OpenStreetMap handles
+[disputed territories](https://wiki.openstreetmap.org/wiki/Disputed_territories)
+and the OpenStreetMap Foundation's
+[statement](https://osmfoundation.org/wiki/Special:Redirect/file/DisputedTerritoriesInformation.pdf).
+
 ## Development
 
 `./mvnw verify` builds and tests everything; it needs a JDK and Docker. How the

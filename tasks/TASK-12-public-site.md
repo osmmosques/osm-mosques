@@ -19,6 +19,8 @@ Before the site is opened to the public.
 - [ ] Turkish; Arabic with right-to-left layout
 - [ ] Links from the old addresses (`/statistics`, `#zoom=..&lat=..&lon=..`)
 - [ ] taginfo project file, listing the tags that are read
+- [ ] Say on the site that borders and names follow OSM and that disputes are
+      not discussed here, with the links in the README
 - [ ] Attribution page, including the sources of icons (#45)
 - [ ] A shared place link shows its name and a preview elsewhere (#40)
 - [ ] Limit what a single client can ask of the API (#117)
