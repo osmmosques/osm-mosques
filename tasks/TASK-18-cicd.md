@@ -1,6 +1,6 @@
 # CI/CD
 
-- [ ] GitHub: build and test (`./mvnw verify`, which needs Docker for the
+- [x] GitHub: build and test (`./mvnw verify`, which needs Docker for the
       database tests) on pushes and pull requests
 - [ ] Dependency updates: nothing proposes any for this repository, including
       the database image the tests use. The Dependabot runs that failed on
