@@ -44,6 +44,9 @@ testbed for this style. It is not used for passing events.
 It needs a JDK and Docker: the tests start a PostGIS container and the
 frontend is built in a Node container. No Node on the host.
 
+GitHub Actions runs the same command on every pull request and every push to
+`main`.
+
 ## Container images
 
 `./build-images.sh` builds `osm-mosques/backend` and `osm-mosques/importer`
