@@ -14,4 +14,6 @@ is loaded from OpenFreeMap, which therefore sees the visitor's address.
       (`TASK-12-public-site.md`)
 - [ ] If consent is needed: a small banner, in all site languages, that leaves
       the map usable on a phone and makes refusing as easy as accepting
+- [ ] Include the last view and home location, which would be new
+      (`TASK-27-home-location.md`)
 - [ ] Look again when login, editing or a new third party arrives
