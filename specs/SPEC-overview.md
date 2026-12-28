@@ -8,6 +8,10 @@ osm-mosques shows the mosques of the world, as recorded in OpenStreetMap
 - OSM is the source of truth. The application keeps its own database, derived
   from OSM data, so that serving the map needs no OSM API requests.
 - Worldwide scope.
+- Borders and names follow OSM. The project takes no side and holds no
+  discussion about political disputes; how OSM decides is on its
+  [disputed territories](https://wiki.openstreetmap.org/wiki/Disputed_territories)
+  page, with the OSM Foundation's statement linked there.
 - Viewing the map needs no account.
 - Visitor privacy comes first: as little data and as few third-party requests
   as possible.
