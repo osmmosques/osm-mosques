@@ -48,8 +48,8 @@ GitHub Actions runs the same command on every pull request and every push to
 `main`.
 
 Renovate proposes dependency updates as pull requests (`renovate.json`), on
-Mondays, minor and patch updates together. Nothing is merged automatically. A new
-Java release is taken by hand.
+Mondays, one per dependency; packages released together stay in one. Nothing is
+merged automatically. A new Java release is taken by hand.
 
 ## Container images
 
