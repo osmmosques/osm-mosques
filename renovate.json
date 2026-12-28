@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["* * * * 1"],
+  "automerge": false,
+  "labels": ["dependencies"],
+  "ignorePaths": ["**/node_modules/**"],
+  "customManagers": [
+    {
+      "description": "The database image the tests start",
+      "customType": "regex",
+      "managerFilePatterns": ["/Tests\\.java$/"],
+      "matchStrings": ["\"(?<depName>postgis/postgis):(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "The Node image the frontend is built in",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^osm-mosques-frontend/pom\\.xml$/",
+        "/^osm-mosques-frontend/docker-node\\.sh$/"
+      ],
+      "matchStrings": ["(?<depName>node):(?<currentValue>\\d+[\\w.-]*)"],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One pull request for all minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major dependencies"
+    },
+    {
+      "description": "PostGIS tags read PostgreSQL-PostGIS: 19-3.7-alpine",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgis/postgis"],
+      "versioning": "regex:^(?<major>\\d+)-(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>alpine)$"
+    },
+    {
+      "description": "A new Java release is taken by hand, together with java.version in pom.xml",
+      "matchDepNames": ["java-jdk", "eclipse-temurin"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
