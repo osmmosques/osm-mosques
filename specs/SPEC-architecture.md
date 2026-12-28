@@ -47,9 +47,10 @@ frontend is built in a Node container. No Node on the host.
 GitHub Actions runs the same command on every pull request and every push to
 `main`.
 
-Renovate proposes dependency updates as pull requests (`renovate.json`), on
-Mondays, one per dependency; packages released together stay in one. Nothing is
-merged automatically. A new Java release is taken by hand.
+Renovate proposes dependency updates as pull requests (`renovate.json`), every
+day while the site is not yet public, one per dependency; packages released
+together stay in one. Nothing is merged automatically. A new Java release is
+taken by hand.
 
 ## Container images
 
