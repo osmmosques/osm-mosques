@@ -2,7 +2,7 @@
 
 Before the site is opened to the public.
 
-- [ ] Navigation: map, statistics, about, blog, contact
+- [ ] Navigation: `TASK-26-toolbar.md`
 - [ ] Imprint and privacy notice for the new application (those on the blog
       describe the old one)
 - [ ] Cookie banner, or the finding that none is needed:
