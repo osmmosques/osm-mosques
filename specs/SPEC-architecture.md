@@ -47,6 +47,10 @@ frontend is built in a Node container. No Node on the host.
 GitHub Actions runs the same command on every pull request and every push to
 `main`.
 
+Renovate proposes dependency updates as pull requests (`renovate.json`), on
+Mondays, minor and patch updates together. Nothing is merged automatically. A new
+Java release is taken by hand.
+
 ## Container images
 
 `./build-images.sh` builds `osm-mosques/backend` and `osm-mosques/importer`
