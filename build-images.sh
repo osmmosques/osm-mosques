@@ -21,7 +21,11 @@ do
     [ "${module}" = frontend ] && base="${NODE_IMAGE:-}"
 
     # One build for all tags, so that they name the same image.
-    docker build --provenance=false ${base:+--build-arg "BASE_IMAGE=${base}"} \
+    # The source label links a published package to the repository.
+    docker build --provenance=false \
+        --label "org.opencontainers.image.source=https://github.com/osmmosques/osm-mosques" \
+        --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+        ${base:+--build-arg "BASE_IMAGE=${base}"} \
         $(printf -- '-t %s ' ${tags}) "osm-mosques-${module}"
 
     if [ "${1:-}" = "--push" ]
