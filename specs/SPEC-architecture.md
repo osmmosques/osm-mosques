@@ -60,5 +60,9 @@ and with `--push` publishes them to the registry named by `IMAGE_PREFIX`. The
 backend migrates the database when it starts, so it runs before the first
 import.
 
+GitHub Actions publishes the images of every push to `main` that passes the
+build to `ghcr.io/osmmosques/osm-mosques/`, tagged with date and commit and as
+`latest`. A development instance builds its own images and does not need them.
+
 The frontend and the backend are served from one address: a reverse proxy
 passes `/api` to the backend and everything else to the frontend.
